@@ -1,0 +1,9 @@
+# ESP-IDF Partition Table - P-touch E110 ESP32-C3 (4 MB flash)
+# nvs / otadata / phy_init stay at the same offsets as before, so settings and calibration survive.
+# No factory slot: two ~1.94 MB update slots with automatic rollback.
+# Name,    Type, SubType, Offset,   Size
+nvs,       data, nvs,     0x9000,   0x4000
+otadata,   data, ota,     0xd000,   0x2000
+phy_init,  data, phy,     0xf000,   0x1000
+ota_0,     app,  ota_0,   0x10000,  0x1F0000
+ota_1,     app,  ota_1,   0x200000, 0x1F0000

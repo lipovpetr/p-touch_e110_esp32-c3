@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app icon = res/drawable-nodpi/brand.png (the same logo as the header), centred.
+     Width/height keep the image's 406 x 156 shape inside Android's 66 dp safe circle;
+     if you change brand.png to a different shape, adjust them. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="79dp"
+        android:height="30dp"
+        android:gravity="center"
+        android:drawable="@drawable/brand" />
+</layer-list>

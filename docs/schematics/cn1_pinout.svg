@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 680" width="820" height="680" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<rect width="820" height="680" fill="#ffffff"/>
+<text x="20" y="34" font-size="22" font-weight="700" fill="#111">CN1 printhead connector</text>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="60" y="90" width="90" height="530" rx="6" fill="#eceff1"/>
+<rect x="85" y="572" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,586 300,586" stroke="#c62828"/>
+<rect x="85" y="520" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,534 300,534" stroke="#e65100"/>
+<rect x="85" y="468" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,482 300,482" stroke="#e65100"/>
+<rect x="85" y="416" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,430 300,430" stroke="#e65100"/>
+<rect x="85" y="364" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,378 300,378" stroke="#c62828"/>
+<rect x="85" y="312" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,326 300,326" stroke="#222"/>
+<rect x="85" y="260" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,274 300,274" stroke="#222"/>
+<rect x="85" y="208" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,222 300,222" stroke="#e65100"/>
+<rect x="85" y="156" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,170 300,170" stroke="#222"/>
+<rect x="85" y="104" width="40" height="28" rx="4" fill="#fff"/>
+<polyline points="150,118 300,118" stroke="#c62828"/>
+</g>
+<g fill="#111" font-size="13">
+<text x="20" y="58" text-anchor="start" font-size="12" fill="#555">Printhead connector CN1 on the Brother board, pin 1 at the bottom. Only pins 2, 3, 4, 8 go to the ESP32 (plus GND).</text>
+<text x="105" y="591" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">1</text>
+<circle cx="150" cy="586" r="4" fill="#c62828"/>
+<text x="312" y="585" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">VBAT (9 V)</text>
+<text x="312" y="602" text-anchor="start" font-size="11.5" fill="#555">not connected to the ESP32</text>
+<text x="105" y="539" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">2</text>
+<circle cx="150" cy="534" r="4" fill="#e65100"/>
+<text x="312" y="533" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">DATA</text>
+<text x="312" y="550" text-anchor="start" font-size="11.5" fill="#555">ESP32 GPIO4</text>
+<text x="105" y="487" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">3</text>
+<circle cx="150" cy="482" r="4" fill="#e65100"/>
+<text x="312" y="481" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">CLK</text>
+<text x="312" y="498" text-anchor="start" font-size="11.5" fill="#555">ESP32 GPIO5</text>
+<text x="105" y="435" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">4</text>
+<circle cx="150" cy="430" r="4" fill="#e65100"/>
+<text x="312" y="429" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">LATCH, active low</text>
+<text x="312" y="446" text-anchor="start" font-size="11.5" fill="#555">ESP32 GPIO0 (via the board's 330 Ω to controller pin 50)</text>
+<text x="105" y="383" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">5</text>
+<circle cx="150" cy="378" r="4" fill="#c62828"/>
+<text x="312" y="377" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">Head logic 3.3 V</text>
+<text x="312" y="394" text-anchor="start" font-size="11.5" fill="#555">board 3.3VCC, not connected to the ESP32</text>
+<text x="105" y="331" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">6</text>
+<circle cx="150" cy="326" r="4" fill="#222"/>
+<text x="312" y="325" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">GND</text>
+<text x="312" y="342" text-anchor="start" font-size="11.5" fill="#555"></text>
+<text x="105" y="279" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">7</text>
+<circle cx="150" cy="274" r="4" fill="#222"/>
+<text x="312" y="273" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">GND</text>
+<text x="312" y="290" text-anchor="start" font-size="11.5" fill="#555"></text>
+<text x="105" y="227" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">8</text>
+<circle cx="150" cy="222" r="4" fill="#e65100"/>
+<text x="312" y="221" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">STROBE, active high</text>
+<text x="312" y="238" text-anchor="start" font-size="11.5" fill="#555">ESP32 GPIO3 + 10 kΩ pull-down</text>
+<text x="105" y="175" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">9</text>
+<circle cx="150" cy="170" r="4" fill="#222"/>
+<text x="312" y="169" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">GND</text>
+<text x="312" y="186" text-anchor="start" font-size="11.5" fill="#555"></text>
+<text x="105" y="123" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">10</text>
+<circle cx="150" cy="118" r="4" fill="#c62828"/>
+<text x="312" y="117" text-anchor="start" font-size="13.5" fill="#111" font-weight="700">VBAT (9 V)</text>
+<text x="312" y="134" text-anchor="start" font-size="11.5" fill="#555">not connected to the ESP32</text>
+<text x="105" y="650" text-anchor="middle" font-size="12.5" fill="#111" font-weight="700">CN1</text>
+</g>
+</svg>
