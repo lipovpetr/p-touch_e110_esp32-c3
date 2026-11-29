@@ -133,7 +133,7 @@ The header logo is one image: `firmware/main/www/brand.png` (web page) and
 See `BRANDING.md` in each folder.
 
 ## Credits
-Made with ❤️ by **@lipovpetr**. Fonts and libraries: see [THIRD_PARTY.md](THIRD_PARTY.md).
+Made with ❤️ **@lipovpetr**. Fonts and libraries: see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## License
 MIT - see [LICENSE](LICENSE). The bundled font has its own license (see THIRD_PARTY.md).
