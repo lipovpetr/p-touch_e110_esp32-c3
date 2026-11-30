@@ -1,6 +1,6 @@
 <p align="center"><img src="firmware/main/www/brand.png" height="90" alt="P-touch E110 mod"></p>
 
-<p align="center"><b>Brother P-touch E110 ESP32-C3 Super Mini Mod</b></p>
+<p align="center"><b>Give a new life to your old labeling tool for 4$</b></p>
 
 # P-touch E110 mod
 
