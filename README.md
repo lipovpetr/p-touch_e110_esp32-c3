@@ -137,3 +137,19 @@ Made with ❤️ **@lipovpetr**. Fonts and libraries: see [THIRD_PARTY.md](THIRD
 
 ## License
 MIT - see [LICENSE](LICENSE). The bundled font has its own license (see THIRD_PARTY.md).
+
+---
+
+## Appendix: reverse engineering with the ESP32 as a logic analyzer
+Not part of the mod itself. Before the printing firmware existed, the ESP32-C3 was used as a
+7-channel logic analyzer to watch the original Brother controller print - that's where the pinout,
+the 64-dot shift register, the active-low latch, the 2760 µs strobe, the ~7 ms line period and the
+heat-history reload came from.
+
+- Capture firmware: [`tools/logic-analyzer`](tools/logic-analyzer)
+- Screenshots, board photos and what the data showed: [`docs/reverse-engineering`](docs/reverse-engineering/README.md)
+
+<p>
+<img src="docs/reverse-engineering/capture2_fast.png" width="360">
+<img src="docs/reverse-engineering/capture2_slow.png" width="360">
+</p>
