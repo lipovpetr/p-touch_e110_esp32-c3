@@ -36,7 +36,8 @@
  *   GET  /                      web UI
  *   GET  /brand.png             header logo (main/www/brand.png)
  *   GET  /api/status            {"ver","mode","printing","running","progress","total",
- *                                "stored","clients","idle_s","sleep_in_s","msg"}
+ *                                "stored","clients","idle_s","sleep_in_s","msg","temp"}
+ *                               "temp" = chip temperature in °C (null if the sensor is not available)
  *   GET  /api/info              {"chip","rev","cores","mhz","flash_mb","radio","mac","ap_mac",
  *                                "idf","built","slot","slot_kb","heap","heap_min","heap_total",
  *                                "uptime_s","reset"}  - the ESP32 reports its own details
@@ -86,6 +87,7 @@
 #include "esp_mac.h"
 #include "esp_flash.h"
 #include "esp_heap_caps.h"
+#include "driver/temperature_sensor.h"
 #include "lwip/sockets.h"
 
 static const char *TAG = "ptouch";
@@ -667,20 +669,43 @@ static esp_err_t h_index(httpd_req_t *req)
     return httpd_resp_send(req, index_html_start, index_html_end - index_html_start);
 }
 
+/* Internal temperature sensor of the ESP32-C3. It measures the chip itself (not the air in
+   the case), accuracy is a few °C. Readings are smoothed a little because single samples jump. */
+static temperature_sensor_handle_t s_tsens;
+static float s_temp = -1000.0f;
+
+static void temp_init(void)
+{
+    temperature_sensor_config_t c = TEMPERATURE_SENSOR_CONFIG_DEFAULT(-10, 80);
+    if (temperature_sensor_install(&c, &s_tsens) != ESP_OK || temperature_sensor_enable(s_tsens) != ESP_OK) {
+        ESP_LOGW(TAG, "temperature sensor not available");
+        s_tsens = NULL;
+    }
+}
+
+static void temp_json(char *buf, size_t n)
+{
+    float t;
+    if (!s_tsens || temperature_sensor_get_celsius(s_tsens, &t) != ESP_OK) { snprintf(buf, n, "null"); return; }
+    s_temp = s_temp < -999.0f ? t : s_temp + 0.3f * (t - s_temp);
+    snprintf(buf, n, "%.1f", (double)s_temp);
+}
+
 static esp_err_t h_status(httpd_req_t *req)
 {
     int64_t idle = (esp_timer_get_time() - s_last_act_us) / 1000000;
     int64_t sleep_in = IDLE_SLEEP_S - idle;
     if (sleep_in < 0) sleep_in = 0;
-    char out[400];
+    char out[420], temp[16];
+    temp_json(temp, sizeof temp);
     snprintf(out, sizeof out,
              "{\"ver\":\"%s\",\"mode\":\"%s\",\"printing\":%s,\"running\":%s,"
              "\"progress\":%lu,\"total\":%lu,\"stored\":%lu,\"clients\":%d,"
-             "\"idle_s\":%lld,\"sleep_in_s\":%lld,\"msg\":\"%s\"}",
+             "\"idle_s\":%lld,\"sleep_in_s\":%lld,\"msg\":\"%s\",\"temp\":%s}",
              esp_app_get_description()->version, s_orig_mode ? "original" : "esp",
              s_printing ? "true" : "false", s_running ? "true" : "false",
              (unsigned long)s_progress, (unsigned long)s_total, (unsigned long)s_cache_cols,
-             s_clients, (long long)idle, (long long)sleep_in, s_msg);
+             s_clients, (long long)idle, (long long)sleep_in, s_msg, temp);
     return send_json(req, out);
 }
 
@@ -1074,6 +1099,7 @@ void app_main(void)
     s_job_q = xQueueCreate(8, sizeof(job_msg_t));
     xTaskCreate(job_task, "job", 4096, NULL, 20, NULL);
 
+    temp_init();
     wifi_ap_init();
     start_webserver();
     xTaskCreate(power_task, "power", 3072, NULL, 5, NULL);

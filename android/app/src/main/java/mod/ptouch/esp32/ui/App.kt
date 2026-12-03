@@ -130,6 +130,18 @@ private fun TopBar(ctl: Ctl, page: Page, onBack: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Brand()
                 Spacer(Modifier.weight(1f))
+                /* ESP32 chip temperature (firmware 5.8+), only while online */
+                val temp = st?.takeIf { ctl.online && !it.isNull("temp") }?.optDouble("temp")
+                if (temp != null && !temp.isNaN()) {
+                    val tc = when { temp >= 70 -> Bad; temp >= 55 -> Color(0xFFE65100); else -> MaterialTheme.colorScheme.onSurface }
+                    Text(
+                        "${Math.round(temp)} °C", fontSize = 13.sp, maxLines = 1, color = tc,
+                        modifier = Modifier.background(
+                            if (temp >= 55) tc.copy(alpha = 0.18f) else Color(0x22888888), RoundedCornerShape(20.dp)
+                        ).padding(horizontal = 10.dp, vertical = 3.dp),
+                    )
+                    Spacer(Modifier.padding(4.dp))
+                }
                 Text(
                     pill, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = if (!ctl.online) MaterialTheme.colorScheme.error else if (esp) Ok else MaterialTheme.colorScheme.onSurface,

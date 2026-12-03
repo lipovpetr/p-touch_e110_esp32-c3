@@ -11,12 +11,9 @@ class AppPrefs(context: Context) {
 
     var keepScreenOn by mutableStateOf(sp.getBoolean("keep", true))
         private set
-    var theme by mutableStateOf(sp.getString("theme", "system") ?: "system")
-        private set
     var autoReconnect by mutableStateOf(sp.getBoolean("auto", true))
         private set
 
     fun keep(v: Boolean) { keepScreenOn = v; sp.edit().putBoolean("keep", v).apply() }
-    fun theme(v: String) { theme = v; sp.edit().putString("theme", v).apply() }
     fun auto(v: Boolean) { autoReconnect = v; sp.edit().putBoolean("auto", v).apply() }
 }

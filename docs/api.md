@@ -21,10 +21,12 @@ Errors return a plain-text body with an HTTP error status.
 
 ## Status
 ```json
-{"ver":"5.0.0","mode":"original","printing":false,"running":false,
- "progress":0,"total":0,"stored":0,"clients":1,"idle_s":12,"sleep_in_s":888,"msg":""}
+{"ver":"5.8.0","mode":"original","printing":false,"running":false,
+ "progress":0,"total":0,"stored":0,"clients":1,"idle_s":12,"sleep_in_s":888,"msg":"","temp":62.8}
 ```
 `mode`: `original` (Brother firmware in control) or `esp`.
+`temp`: ESP32-C3 chip temperature in °C from its internal sensor (5.8.0+), `null` if not available.
+It measures the chip, not the air in the case; around 60-65 °C with Wi-Fi on is normal.
 Polling status does NOT count as activity; every other call resets the 15-min sleep timer.
 
 ## Settings

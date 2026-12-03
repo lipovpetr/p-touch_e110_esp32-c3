@@ -122,7 +122,6 @@ fun SettingsPage(ctl: Ctl) {
     Expandable("App settings") {
         Toggle("Keep the screen on", ctl.prefs.keepScreenOn) { ctl.prefs.keep(it) }
         Toggle("Reconnect automatically", ctl.prefs.autoReconnect) { ctl.prefs.auto(it) }
-        Choice("Theme", ctl.prefs.theme, listOf("system" to "Same as the phone", "light" to "Light", "dark" to "Dark")) { ctl.prefs.theme(it) }
         Note("These are stored on this phone only.")
     }
 
